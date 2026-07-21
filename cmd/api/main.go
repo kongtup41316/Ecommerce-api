@@ -2,12 +2,15 @@ package main
 
 import (
 	"fmt"
-
-	"github.com/gin-gonic/gin"
+	"os"
+	// "github.com/gin-gonic/gin"
 )
 
 func main() {
-	router := gin.Default()
+	// router := gin.Default()
 
-	fmt.Println(router)
+	// fmt.Println(router)
+	port := os.Getenv("PORT")
+
+	fmt.Println(port)
 }
