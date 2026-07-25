@@ -1,7 +1,6 @@
 package main
 
 import (
-	"fmt"
 	"os"
 
 	"log"
@@ -19,8 +18,18 @@ func main() {
 	}
 	router := gin.Default()
 
-	fmt.Println(router)
 	port := os.Getenv("PORT")
+	log.Println(port)
 
-	fmt.Println(port)
+	// define simple GET endpoint
+	router.GET("/ping", func(c *gin.Context) {
+		// send the json response to the client
+		// .H mean Hash => a map (this is a shortcut)
+		c.JSON(200, gin.H{
+			"message": "pong",
+		})
+	})
+
+	// start web server
+	router.Run(":" + port)
 }
