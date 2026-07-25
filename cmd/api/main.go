@@ -3,13 +3,23 @@ package main
 import (
 	"fmt"
 	"os"
-	// "github.com/gin-gonic/gin"
+
+	"log"
+
+	"github.com/gin-gonic/gin"
+
+	"github.com/joho/godotenv"
 )
 
 func main() {
-	// router := gin.Default()
+	// godotenv only return success or err
+	err := godotenv.Load()
+	if err != nil {
+		log.Println("no .env file found")
+	}
+	router := gin.Default()
 
-	// fmt.Println(router)
+	fmt.Println(router)
 	port := os.Getenv("PORT")
 
 	fmt.Println(port)
