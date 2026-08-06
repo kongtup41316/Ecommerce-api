@@ -1,6 +1,10 @@
 package main
 
 import (
+	"context"
+
+	"fmt"
+
 	"os"
 
 	"log"
@@ -8,6 +12,8 @@ import (
 	"github.com/gin-gonic/gin"
 
 	"github.com/joho/godotenv"
+
+	"github.com/jackc/pgx/v5/pgxpool"
 )
 
 func main() {
@@ -29,6 +35,21 @@ func main() {
 			"message": "pong",
 		})
 	})
+
+	// postgres syntax postgres://username:password@host:port/database
+	// Sprintf => format value into string
+	dbURL := fmt.Sprintf("postgres://%s:%s@%s:%s/%s",
+		os.Getenv("DB_USER"),
+		os.Getenv("DB_PASSWORD"),
+		os.Getenv("DB_HOST"),
+		os.Getenv("DB_PORT"),
+		os.Getenv("DB_NAME"),
+	)
+
+	fmt.Println(dbURL)
+
+	// creates a new PostgreSQL connection pool.
+	pool, err := pgxpool.New(context.Background(), os.Getenv(dbURL))
 
 	// start web server
 	router.Run(":" + port)
