@@ -49,7 +49,13 @@ func main() {
 	fmt.Println(dbURL)
 
 	// creates a new PostgreSQL connection pool.
-	pool, err := pgxpool.New(context.Background(), os.Getenv(dbURL))
+	pool, err := pgxpool.New(context.Background(), dbURL)
+	if err != nil {
+		log.Fatal(err)
+	}
+	defer pool.Close()
+
+	fmt.Printf("this is the pool %v\n", pool)
 
 	// start web server
 	router.Run(":" + port)
